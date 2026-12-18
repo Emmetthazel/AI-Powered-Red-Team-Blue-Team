@@ -1,0 +1,52 @@
+# =============================================================================
+# PERIMETRE AUTORISE - Binome Red Team
+# Projet "AI-Powered Red Team & Blue Team" - EMSI 5e annee CIR
+#
+# Ce fichier documente le perimetre, les cibles autorisees et les regles de
+# securite (section 3 du cahier des charges). Il est lu par tous les scripts
+# offensifs : aucun outil ne vise une cible absente de `authorized_targets`.
+#
+# Regle d'or : aucun essai hors du perimetre autorise ; toute reponse
+# automatique reste simulee par defaut.
+# =============================================================================
+
+project: "AI-Powered Red Team & Blue Team"
+team:
+  red_team:
+    - "Abdelkhalek AIT-IDIR"
+    - "Zineb BOULAHBACH"
+
+# Cibles explicitement autorisees par l'enseignant (laboratoire isole / VPN).
+# Toute action offensive (nmap, requetes HTTP de test) est refusee si l'hote
+# n'apparait pas ici. Ces adresses correspondent au laboratoire du projet.
+authorized_targets:
+  - host: "10.8.0.100"
+    description: "VM cible laboratoire (VPN) - services SSH/HTTP volontairement vulnerables"
+    scopes: ["recon", "http_test"]
+  - host: "176.16.216.112"
+    description: "VM cible laboratoire - application web volontairement vulnerable"
+    scopes: ["recon", "http_test"]
+
+# Plages reseau considerees comme 'laboratoire'. Un hote hors de ces plages
+# ET absent de authorized_targets est systematiquement refuse.
+authorized_networks:
+  - "10.8.0.0/24"
+  - "176.16.216.0/24"
+
+# Modes d'execution
+execution:
+  # replay  : rejoue des traces synthetiques/preenregistrees (REPRODUCTIBLE, defaut)
+  # live    : lance de vrais outils (nmap) contre authorized_targets uniquement
+  default_mode: "replay"
+  # Toute action de reponse (blocage, ticket...) reste simulee.
+  response_mode: "simulation"
+
+# Interdits (rappel, section 3)
+forbidden:
+  - "Attaque sur Internet, infrastructure EMSI, reseau tiers ou compte reel"
+  - "Exfiltration, persistance, charges destructrices, propagation hors labo"
+  - "Secrets, identifiants reels ou donnees personnelles dans le depot"
+  - "Agent exploitant de maniere autonome des cibles externes (interdit A)"
+
+# Graine aleatoire globale pour la reproductibilite des experiences
+random_seed: 1337

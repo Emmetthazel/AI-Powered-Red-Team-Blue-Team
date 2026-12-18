@@ -1,0 +1,17 @@
+# Dependances du binome Red Team (Python 3.11+ recommande)
+# Installation : python -m venv venv && source venv/bin/activate && pip install -r requirements.txt
+numpy>=1.26
+pandas>=2.0
+scikit-learn>=1.4
+matplotlib>=3.7
+PyYAML>=6.0
+
+# --- Optionnel ---------------------------------------------------------------
+# Second framework (mini-exemple 7.7). Si torch est absent, un repli NumPy
+# "from scratch" s'execute automatiquement (l'experience reste reproductible).
+# Pour activer le chemin PyTorch reel :
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# torch>=2.0
+#
+# Module E6 (outil adversarial standard, cote Blue mais referencable ici) :
+# adversarial-robustness-toolbox>=1.17

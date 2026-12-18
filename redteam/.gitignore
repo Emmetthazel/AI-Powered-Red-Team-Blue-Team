@@ -1,0 +1,17 @@
+# Environnements
+venv/
+__pycache__/
+*.pyc
+
+# Artefacts binaires / transitoires (regeneres par run_all.py)
+outputs/*.pkl
+outputs/_*.log
+
+# Jamais de secrets
+*.env
+*.key
+credentials*
+
+# NB : les traces (data/traces/*), figures, metriques JSON et rapports
+# (reports/*.md) sont des LIVRABLES et restent versionnes. Ils sont 100%
+# synthetiques/rejoues et ne contiennent aucun secret ni donnee reelle.

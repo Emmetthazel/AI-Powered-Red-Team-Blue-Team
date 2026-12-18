@@ -1,0 +1,13 @@
+# Environnements virtuels (a creer localement, jamais committes)
+venv/
+*/venv/
+__pycache__/
+*.pyc
+
+# Support de cours volumineux (non necessaire au projet, ~11 Mo)
+iapc.pdf
+
+# Jamais de secrets
+*.env
+*.key
+credentials*

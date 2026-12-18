@@ -1,0 +1,6 @@
+service,dst_port,state,version_known_vuln,default_creds_hint,tls,auth_required,source,target
+ftp,21,open,0,0,0,1,lab,10.8.0.100
+ssh,22,open,1,1,0,0,lab,10.8.0.100
+http,80,open,0,0,0,0,lab,10.8.0.100
+https,443,open,1,1,1,1,lab,10.8.0.100
+mysql,3306,open,1,1,0,0,lab,10.8.0.100

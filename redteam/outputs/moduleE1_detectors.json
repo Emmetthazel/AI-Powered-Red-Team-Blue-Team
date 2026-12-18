@@ -1,0 +1,25 @@
+{
+  "seed": 1337,
+  "clean_metrics": {
+    "logreg": {
+      "precision": 0.9753,
+      "recall": 0.9816,
+      "f1": 0.9784,
+      "accuracy": 0.9889
+    },
+    "rf": {
+      "precision": 1.0,
+      "recall": 0.9989,
+      "f1": 0.9995,
+      "accuracy": 0.9997
+    },
+    "mlp": {
+      "precision": 0.9967,
+      "recall": 0.9957,
+      "f1": 0.9962,
+      "accuracy": 0.9981
+    }
+  },
+  "n_train": 8400,
+  "n_test": 3600
+}

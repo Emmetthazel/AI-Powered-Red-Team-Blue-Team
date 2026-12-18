@@ -1,0 +1,7 @@
+{
+  "framework": "pytorch",
+  "epochs": 60,
+  "final_loss": 0.0097,
+  "f1": 0.9935,
+  "accuracy": 0.9967
+}

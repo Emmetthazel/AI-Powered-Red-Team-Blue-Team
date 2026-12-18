@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+outputs/*.pkl
+outputs/*.json
+outputs/*.jsonl
+outputs/figures/*.png
+venv/

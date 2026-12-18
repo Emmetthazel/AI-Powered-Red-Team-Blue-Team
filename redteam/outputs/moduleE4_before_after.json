@@ -1,0 +1,54 @@
+{
+  "target": "mlp",
+  "before_full": {
+    "recall_attack": 0.9957,
+    "precision_attack": 0.9967,
+    "f1": 0.9962,
+    "fn_rate": 0.0043,
+    "accuracy": 0.9981,
+    "tp": 920,
+    "fn": 4,
+    "fp": 3,
+    "tn": 2673
+  },
+  "after_full": {
+    "recall_attack": 0.8734,
+    "precision_attack": 0.9963,
+    "f1": 0.9308,
+    "fn_rate": 0.1266,
+    "accuracy": 0.9667,
+    "tp": 807,
+    "fn": 117,
+    "fp": 3,
+    "tn": 2673
+  },
+  "delta_full": {
+    "recall_attack": -0.1223,
+    "precision_attack": -0.0004,
+    "f1": -0.0654,
+    "fn_rate": 0.1223,
+    "accuracy": -0.0314
+  },
+  "before_on_attacked": {
+    "recall_attack": 1.0,
+    "precision_attack": 1.0,
+    "f1": 1.0,
+    "fn_rate": 0.0,
+    "accuracy": 1.0,
+    "tp": 800,
+    "fn": 0,
+    "fp": 0,
+    "tn": 0
+  },
+  "after_on_attacked": {
+    "recall_attack": 0.8588,
+    "precision_attack": 1.0,
+    "f1": 0.924,
+    "fn_rate": 0.1412,
+    "accuracy": 0.8588,
+    "tp": 687,
+    "fn": 113,
+    "fp": 0,
+    "tn": 0
+  }
+}

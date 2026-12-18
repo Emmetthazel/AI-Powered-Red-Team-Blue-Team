@@ -1,0 +1,125 @@
+{
+  "models": {
+    "rf": {
+      "name": "RandomForest (assistant IA)",
+      "accuracy": 0.98,
+      "macro_f1": 0.9829
+    },
+    "lr": {
+      "name": "LogisticRegression (reference IA)",
+      "accuracy": 0.9867,
+      "macro_f1": 0.9885
+    }
+  },
+  "comparison_A4": {
+    "RandomForest (IA)": {
+      "accuracy": 0.98,
+      "macro_f1": 0.9793
+    },
+    "LogisticRegression (IA)": {
+      "accuracy": 0.9867,
+      "macro_f1": 0.9861
+    },
+    "Regle simple (entropie/longueur)": {
+      "accuracy": 0.9033,
+      "macro_f1": 0.8971
+    },
+    "Selection manuelle naive": {
+      "accuracy": 0.7644,
+      "macro_f1": 0.7451
+    }
+  },
+  "action_plan": [
+    {
+      "domain": "4sav7bqojl2ykqrl6s7rzxyv6sehax6d4feyhhu54dik6xxi4.market.org",
+      "ai_class": "dns_tunnel",
+      "confidence": 1.0,
+      "ai_priority": 4
+    },
+    {
+      "domain": "ypdy5zxbxq3zu27udi6t2xulfql57l3sysi.data.com",
+      "ai_class": "dns_tunnel",
+      "confidence": 1.0,
+      "ai_priority": 4
+    },
+    {
+      "domain": "e5bd2869a26ad2b74e0a30b8f30acf14f611f5d40f6171eef.music.io",
+      "ai_class": "dns_tunnel",
+      "confidence": 1.0,
+      "ai_priority": 4
+    },
+    {
+      "domain": "585a5d379bb605cb8aac9cd5f1573b50de5d7d9bc6ce06f7f1828ef4.login.co",
+      "ai_class": "dns_tunnel",
+      "confidence": 1.0,
+      "ai_priority": 4
+    },
+    {
+      "domain": "1f4753d2b9a24ded9fde0c7c492e72dc82b52b00ab.global.org",
+      "ai_class": "dns_tunnel",
+      "confidence": 1.0,
+      "ai_priority": 4
+    },
+    {
+      "domain": "e57a2066d142b488f5d82d1389229031ef5.shop.co",
+      "ai_class": "dns_tunnel",
+      "confidence": 1.0,
+      "ai_priority": 4
+    },
+    {
+      "domain": "bstbc4y7waywo3l5lvedqpsnm7z4yf2mbdemn53lf432.mail.com",
+      "ai_class": "dns_tunnel",
+      "confidence": 1.0,
+      "ai_priority": 4
+    },
+    {
+      "domain": "4c65bb1c1480142942c001e49b26d6f73d0e75ac915.world.io",
+      "ai_class": "dns_tunnel",
+      "confidence": 1.0,
+      "ai_priority": 4
+    },
+    {
+      "domain": "h2kj3einlukt43vwhiyw6rv7bocbvtungcoxvcjddsyjmcrp7.auto.io",
+      "ai_class": "dns_tunnel",
+      "confidence": 1.0,
+      "ai_priority": 4
+    },
+    {
+      "domain": "xwpr72hzell6c5astyo4vagwayjklbup3kpnnsulj.group.net",
+      "ai_class": "dns_tunnel",
+      "confidence": 1.0,
+      "ai_priority": 4
+    },
+    {
+      "domain": "5e2ab4699a220d9c6056d8b080779ded0beba962a08a56f5ce6b2c1a.green.io",
+      "ai_class": "dns_tunnel",
+      "confidence": 1.0,
+      "ai_priority": 4
+    },
+    {
+      "domain": "2g5qmzykrfmbm737zwasflc6ftvyl7jzutrgyszmv2ind.video.xyz",
+      "ai_class": "dns_tunnel",
+      "confidence": 1.0,
+      "ai_priority": 4
+    },
+    {
+      "domain": "fe8496e370ebbf4e50d67c513d0a843e.travel.xyz",
+      "ai_class": "dns_tunnel",
+      "confidence": 1.0,
+      "ai_priority": 4
+    },
+    {
+      "domain": "053acc2b96c4f99081d2d971d3086cdc45.mail.net",
+      "ai_class": "dns_tunnel",
+      "confidence": 1.0,
+      "ai_priority": 4
+    },
+    {
+      "domain": "33vg3y5q4yutj2lrsx32nbjptcyvfgc4qaqkhae5hz.video.net",
+      "ai_class": "dns_tunnel",
+      "confidence": 1.0,
+      "ai_priority": 4
+    }
+  ],
+  "n_lab_domains_flagged": 15
+}

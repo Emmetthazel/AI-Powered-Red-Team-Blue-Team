@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-12-18T17:34:55",
+  "mode": "replay",
+  "target": "10.8.0.100",
+  "seed": 1337,
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "Balisage C2 (beaconing periodique + jitter)",
+      "trace": "S1_c2_beacon.jsonl",
+      "n_events": 151,
+      "observed_iat_cv": 0.0484
+    },
+    {
+      "id": "S2",
+      "name": "Tunneling DNS + domaines DGA",
+      "trace": "S2_dns_tunnel.jsonl",
+      "n_events": 320,
+      "n_queries": 320
+    }
+  ],
+  "datasets": {
+    "flows": {
+      "file": "flows.csv",
+      "rows": 12000,
+      "positives": 3079,
+      "classes": {
+        "normal": 8921,
+        "c2_beacon": 1288,
+        "dns_tunnel": 1048,
+        "slow_exfil": 743
+      }
+    },
+    "domains": {
+      "file": "domains.csv",
+      "rows": 3000,
+      "classes": {
+        "benign": 1773,
+        "dga": 869,
+        "dns_tunnel": 358
+      }
+    }
+  },
+  "note": "Motifs de trafic 100% synthetiques/modelises. Aucun paquet envoye, aucune exfiltration reelle, aucun secret."
+}

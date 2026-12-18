@@ -1,0 +1,17 @@
+# Dependances du binome Blue Team (Python 3.11+)
+numpy>=1.26
+pandas>=2.0
+scikit-learn>=1.4
+matplotlib>=3.7
+PyYAML>=6.0
+
+# MLP principal (module C / 7.7)
+tensorflow>=2.15
+
+# Dashboard d'integration
+streamlit>=1.30
+
+# Optionnel
+# imbalanced-learn>=0.12   # SMOTE (desequilibre de classes, B3)
+# shap>=0.44               # interpretabilite (bonus C4 / L1)
+# adversarial-robustness-toolbox>=1.17  # E6

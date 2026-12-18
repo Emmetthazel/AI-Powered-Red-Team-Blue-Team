@@ -1,0 +1,30 @@
+{
+  "target": "mlp",
+  "n_attacked": 800,
+  "n_evaded": 113,
+  "evasion_rate": 0.1412,
+  "pct_valid": 1.0,
+  "mean_iters": 52.32,
+  "mean_linf_rel": 0.25,
+  "rel_budget": 0.25,
+  "mutable_features": [
+    "duration",
+    "src_bytes",
+    "dst_bytes",
+    "src_pkts",
+    "dst_pkts",
+    "conn_count",
+    "iat_mean",
+    "iat_cv",
+    "duration_cv",
+    "dns_qry_count",
+    "dns_qlen_mean",
+    "dns_entropy",
+    "dns_unique_ratio"
+  ],
+  "immutable_features": [
+    "dst_port",
+    "proto",
+    "service"
+  ]
+}
