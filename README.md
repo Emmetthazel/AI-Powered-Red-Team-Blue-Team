@@ -2,6 +2,8 @@
 
 Projet de fin de module **IA pour la cybersecurite** — EMSI, 5e annee CIR.
 
+**Depot :** https://github.com/Emmetthazel/AI-Powered-Red-Team-Blue-Team
+
 Chaine complete, dans un laboratoire isole et autorise : **tester → detecter →
 repondre → resister**. L'IA est utilisee des deux cotes — pour preparer et
 analyser les tests offensifs (Red), et pour detecter, prioriser et repondre (Blue).
@@ -27,7 +29,8 @@ Chaque partie a son propre `README.md`, ses dependances et son `run_all.py`.
 ## Demarrage rapide
 
 ```bash
-git clone <lien-du-depot> && cd <depot>
+git clone https://github.com/Emmetthazel/AI-Powered-Red-Team-Blue-Team.git
+cd AI-Powered-Red-Team-Blue-Team
 
 # --- Partie Red (deja fonctionnelle) ---
 cd redteam

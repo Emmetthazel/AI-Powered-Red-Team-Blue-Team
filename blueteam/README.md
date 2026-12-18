@@ -23,7 +23,8 @@
 ## 1. Setup (a executer une fois)
 
 ```bash
-cd blueteam
+git clone https://github.com/Emmetthazel/AI-Powered-Red-Team-Blue-Team.git
+cd AI-Powered-Red-Team-Blue-Team/blueteam
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 # generer les livrables Red si absents :
