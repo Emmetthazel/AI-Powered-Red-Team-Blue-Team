@@ -1,0 +1,19 @@
+variable,type,plage,description
+proto,categorielle,"{tcp, udp}",Protocole de transport (tcp / udp).
+service,categorielle,"{dns, ftp, http, https, other}","Service applicatif (http, https, dns, ftp, other)."
+duration,numerique,[0.05841 ; 2687],Duree du flux en secondes.
+dst_port,numerique,[21 ; 6.551e+04],Port de destination.
+src_bytes,numerique,[2 ; 1.696e+05],Octets envoyes par la source (uplink). Tres eleve = indice d'exfiltration lente.
+dst_bytes,numerique,[3 ; 1.516e+05],Octets recus de la destination (downlink).
+src_pkts,numerique,[1 ; 815],Nombre de paquets envoyes par la source.
+dst_pkts,numerique,[1 ; 1251],Nombre de paquets recus de la destination.
+conn_count,numerique,[1 ; 217],Nombre de connexions vers la meme destination dans la fenetre d'observation.
+iat_mean,numerique,[0.1497 ; 1907],Moyenne du delai entre paquets/connexions (s).
+iat_cv,numerique,[0.008641 ; 2.355],Coefficient de variation du delai inter-arrivees (ecart-type / moyenne). Faible = trafic tres regulier -> balise C2 (beaconing).
+duration_cv,numerique,[0.01756 ; 2.322],Coefficient de variation des durees de connexion. Faible = connexions tres uniformes.
+dns_qry_count,numerique,[0 ; 917],Nombre de requetes DNS dans le flux.
+dns_qlen_mean,numerique,[0 ; 63],Longueur moyenne des noms de domaine interroges. Eleve = donnees encodees dans les noms (tunnel DNS).
+dns_entropy,numerique,[0 ; 5.648],Entropie de Shannon des noms de domaine interroges. Elevee = noms aleatoires (DGA / tunnel DNS).
+dns_unique_ratio,numerique,[0 ; 1],Part de noms de domaine distincts parmi les requetes DNS. Proche de 1 = presque aucune repetition.
+attack_type,cible (detail),"{c2_beacon, dns_tunnel, normal, slow_exfil}","Type d'attaque : normal, c2_beacon, dns_tunnel, slow_exfil. DERIVE DE LA CIBLE : exclu des features (B5)."
+label,cible,[0 ; 1],"0 = flux normal, 1 = attaque."

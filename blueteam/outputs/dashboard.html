@@ -1,0 +1,448 @@
+<!doctype html><html lang='fr'><meta charset='utf-8'><title>Dashboard Blue Team</title><style>body{font-family:system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem}.t{border-collapse:collapse;margin:.6rem 0}.t td,.t th{padding:.3rem .7rem;border-bottom:1px solid #ddd;text-align:left}.c{color:#666}.warn{color:#b45309}.r{display:flex;align-items:center;gap:.6rem;margin:.2rem 0}.l{width:230px}.b{height:14px;background:#2563eb;border-radius:3px;display:inline-block}.v{color:#444;font-size:.85rem}</style><body><h1>Blue Team : detecter, repondre, resister</h1>
+<p class='c'>Laboratoire isole, donnees synthetiques, reponses simulees.</p>
+<h2>1. Donnees et scenarios</h2>
+<p><b>12000</b> flux, dont <b>3079</b> attaques (25.7%).</p>
+<div class='g'><div class='r'><span class='l'>normal</span><span class='b' style='width:100%'></span><span class='v'>8921</span></div><div class='r'><span class='l'>c2_beacon</span><span class='b' style='width:14%'></span><span class='v'>1288</span></div><div class='r'><span class='l'>dns_tunnel</span><span class='b' style='width:12%'></span><span class='v'>1048</span></div><div class='r'><span class='l'>slow_exfil</span><span class='b' style='width:8%'></span><span class='v'>743</span></div></div>
+<table class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th>attack_type</th>
+      <th>iat_cv</th>
+      <th>dns_entropy</th>
+      <th>src_bytes</th>
+      <th>dst_bytes</th>
+      <th>conn_count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>c2_beacon</td>
+      <td>0.37</td>
+      <td>0.17</td>
+      <td>980.80</td>
+      <td>1939.50</td>
+      <td>82.49</td>
+    </tr>
+    <tr>
+      <td>dns_tunnel</td>
+      <td>0.77</td>
+      <td>3.02</td>
+      <td>4830.02</td>
+      <td>1745.23</td>
+      <td>42.06</td>
+    </tr>
+    <tr>
+      <td>normal</td>
+      <td>0.96</td>
+      <td>0.53</td>
+      <td>1142.93</td>
+      <td>3482.84</td>
+      <td>5.95</td>
+    </tr>
+    <tr>
+      <td>slow_exfil</td>
+      <td>0.65</td>
+      <td>0.17</td>
+      <td>14414.85</td>
+      <td>1263.31</td>
+      <td>4.34</td>
+    </tr>
+  </tbody>
+</table>
+<h2>2. Predictions et alertes</h2>
+<table class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th>modele</th>
+      <th>type</th>
+      <th>f1_unseen</th>
+      <th>rappel_unseen</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>LogisticRegression</td>
+      <td>supervise</td>
+      <td>0.9792</td>
+      <td>0.9828</td>
+    </tr>
+    <tr>
+      <td>RandomForest</td>
+      <td>supervise</td>
+      <td>0.9997</td>
+      <td>0.9994</td>
+    </tr>
+    <tr>
+      <td>IsolationForest</td>
+      <td>non supervise</td>
+      <td>0.6079</td>
+      <td>0.6033</td>
+    </tr>
+    <tr>
+      <td>MLP (Keras)</td>
+      <td>reseau de neurones</td>
+      <td>0.9990</td>
+      <td>1.0000</td>
+    </tr>
+  </tbody>
+</table>
+<div class='g'><div class='r'><span class='l'>LogisticRegression</span><span class='b' style='width:98%'></span><span class='v'>0.9792</span></div><div class='r'><span class='l'>RandomForest</span><span class='b' style='width:100%'></span><span class='v'>0.9997</span></div><div class='r'><span class='l'>IsolationForest</span><span class='b' style='width:61%'></span><span class='v'>0.6079</span></div><div class='r'><span class='l'>MLP (Keras)</span><span class='b' style='width:100%'></span><span class='v'>0.999</span></div></div>
+<h3>Matrice de confusion (Random Forest, flux jamais vus)</h3>
+<table class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>predit : normal</th>
+      <th>predit : attaque</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>vrai : normal</th>
+      <td>8859</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>vrai : attaque</th>
+      <td>2</td>
+      <td>3139</td>
+    </tr>
+  </tbody>
+</table>
+<table class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th>alerte</th>
+      <th>prediction</th>
+      <th>priorite</th>
+      <th>playbook</th>
+      <th>heure (UTC)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ALR-0001</td>
+      <td>attaque (type c2_beacon, confiance 1.00)</td>
+      <td>4</td>
+      <td>c2_beacon</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0002</td>
+      <td>attaque (type dns_tunnel, confiance 1.00)</td>
+      <td>4</td>
+      <td>dns_tunnel</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0003</td>
+      <td>attaque (type c2_beacon, confiance 0.91)</td>
+      <td>4</td>
+      <td>c2_beacon</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0004</td>
+      <td>attaque (type dns_tunnel, confiance 1.00)</td>
+      <td>4</td>
+      <td>dns_tunnel</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0005</td>
+      <td>attaque (type c2_beacon, confiance 1.00)</td>
+      <td>4</td>
+      <td>c2_beacon</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0006</td>
+      <td>attaque (type dns_tunnel, confiance 1.00)</td>
+      <td>4</td>
+      <td>dns_tunnel</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0007</td>
+      <td>attaque (type dns_tunnel, confiance 0.70)</td>
+      <td>4</td>
+      <td>dns_tunnel</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0008</td>
+      <td>attaque (type slow_exfil, confiance 1.00)</td>
+      <td>4</td>
+      <td>defaut</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0009</td>
+      <td>attaque (type c2_beacon, confiance 1.00)</td>
+      <td>4</td>
+      <td>c2_beacon</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0010</td>
+      <td>attaque (type dns_tunnel, confiance 1.00)</td>
+      <td>4</td>
+      <td>dns_tunnel</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0011</td>
+      <td>attaque (type dns_tunnel, confiance 1.00)</td>
+      <td>4</td>
+      <td>dns_tunnel</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0012</td>
+      <td>attaque (type c2_beacon, confiance 0.99)</td>
+      <td>4</td>
+      <td>c2_beacon</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0013</td>
+      <td>attaque (type c2_beacon, confiance 1.00)</td>
+      <td>4</td>
+      <td>c2_beacon</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0014</td>
+      <td>attaque (type slow_exfil, confiance 1.00)</td>
+      <td>4</td>
+      <td>defaut</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0015</td>
+      <td>attaque (type c2_beacon, confiance 1.00)</td>
+      <td>4</td>
+      <td>c2_beacon</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0016</td>
+      <td>attaque (type dns_tunnel, confiance 1.00)</td>
+      <td>4</td>
+      <td>dns_tunnel</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0017</td>
+      <td>attaque (type slow_exfil, confiance 0.99)</td>
+      <td>4</td>
+      <td>defaut</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0018</td>
+      <td>attaque (type slow_exfil, confiance 0.84)</td>
+      <td>4</td>
+      <td>defaut</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0019</td>
+      <td>attaque (type dns_tunnel, confiance 1.00)</td>
+      <td>4</td>
+      <td>dns_tunnel</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0020</td>
+      <td>attaque (type slow_exfil, confiance 0.98)</td>
+      <td>4</td>
+      <td>defaut</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0021</td>
+      <td>attaque (type slow_exfil, confiance 1.00)</td>
+      <td>4</td>
+      <td>defaut</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0022</td>
+      <td>attaque (type c2_beacon, confiance 1.00)</td>
+      <td>4</td>
+      <td>c2_beacon</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0023</td>
+      <td>attaque (type slow_exfil, confiance 0.91)</td>
+      <td>4</td>
+      <td>defaut</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0024</td>
+      <td>attaque (type c2_beacon, confiance 1.00)</td>
+      <td>4</td>
+      <td>c2_beacon</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0025</td>
+      <td>attaque (type dns_tunnel, confiance 1.00)</td>
+      <td>4</td>
+      <td>dns_tunnel</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0026</td>
+      <td>attaque (type dns_tunnel, confiance 1.00)</td>
+      <td>4</td>
+      <td>dns_tunnel</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0027</td>
+      <td>attaque (type c2_beacon, confiance 1.00)</td>
+      <td>4</td>
+      <td>c2_beacon</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0028</td>
+      <td>attaque (type slow_exfil, confiance 1.00)</td>
+      <td>4</td>
+      <td>defaut</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0029</td>
+      <td>attaque (type dns_tunnel, confiance 0.99)</td>
+      <td>4</td>
+      <td>dns_tunnel</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0030</td>
+      <td>attaque (type slow_exfil, confiance 0.99)</td>
+      <td>4</td>
+      <td>defaut</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0031</td>
+      <td>attaque (type dns_tunnel, confiance 0.80)</td>
+      <td>4</td>
+      <td>dns_tunnel</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0032</td>
+      <td>attaque (type c2_beacon, confiance 1.00)</td>
+      <td>4</td>
+      <td>c2_beacon</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0033</td>
+      <td>attaque (type c2_beacon, confiance 1.00)</td>
+      <td>4</td>
+      <td>c2_beacon</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0034</td>
+      <td>attaque (type slow_exfil, confiance 1.00)</td>
+      <td>4</td>
+      <td>defaut</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0035</td>
+      <td>attaque (type slow_exfil, confiance 1.00)</td>
+      <td>4</td>
+      <td>defaut</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+    <tr>
+      <td>ALR-0036</td>
+      <td>attaque (type slow_exfil, confiance 0.99)</td>
+      <td>4</td>
+      <td>defaut</td>
+      <td>2026-12-19T12:37:16+00:00</td>
+    </tr>
+  </tbody>
+</table>
+<h2>3. SOAR et audit</h2>
+<p>Exemple : <b>attaque (type c2_beacon, confiance 1.00)</b>, priorite <b>4/4</b>, playbook <code>c2_beacon</code>.</p>
+<table class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th>action</th>
+      <th>details</th>
+      <th>simule</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>enrich_destination</td>
+      <td>Recherche de contexte sur la destination (port 80, service http) : reputation, premiere apparition. [SIMULE]</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>open_ticket</td>
+      <td>Ticket ALR-0001 ouvert : regularite du trafic = moderee (iat_cv=0.76), 42 connexions. [SIMULE]</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>propose_block</td>
+      <td>Blocage FICTIF de la destination (port 80) propose. Non applique : attend la validation d'un analyste. [SIMULE]</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>escalate</td>
+      <td>Escalade a un analyste niveau 2 pour decision. [SIMULE]</td>
+      <td>True</td>
+    </tr>
+  </tbody>
+</table>
+<p>Agent de triage : recompense 4.023 contre 3.536 pour 'toujours escalader'.</p>
+<h2>4. Avant / apres defense</h2>
+<table class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th>situation</th>
+      <th>rappel</th>
+      <th>faux negatifs</th>
+      <th>F1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Base, donnees propres</td>
+      <td>0.9913</td>
+      <td>0.0087</td>
+      <td>0.9935</td>
+    </tr>
+    <tr>
+      <td>Base, apres attaque</td>
+      <td>0.8615</td>
+      <td>0.1385</td>
+      <td>0.9234</td>
+    </tr>
+    <tr>
+      <td>Modele DURCI, apres attaque</td>
+      <td>0.9957</td>
+      <td>0.0043</td>
+      <td>0.9946</td>
+    </tr>
+    <tr>
+      <td>Modele durci, donnees propres</td>
+      <td>1.0000</td>
+      <td>0.0000</td>
+      <td>0.9968</td>
+    </tr>
+  </tbody>
+</table>
+<div class='g'><div class='r'><span class='l'>Base, donnees propres</span><span class='b' style='width:99%'></span><span class='v'>0.9913</span></div><div class='r'><span class='l'>Base, apres attaque</span><span class='b' style='width:86%'></span><span class='v'>0.8615</span></div><div class='r'><span class='l'>Modele DURCI, apres attaque</span><span class='b' style='width:100%'></span><span class='v'>0.9957</span></div><div class='r'><span class='l'>Modele durci, donnees propres</span><span class='b' style='width:100%'></span><span class='v'>1.0</span></div></div></body></html>
