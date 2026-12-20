@@ -32,18 +32,18 @@ Chaque partie a son propre `README.md`, ses dependances et son `run_all.py`.
 git clone https://github.com/Emmetthazel/AI-Powered-Red-Team-Blue-Team.git
 cd AI-Powered-Red-Team-Blue-Team
 
-# --- Partie Red (deja fonctionnelle) ---
+# --- Partie Red (fonctionnelle) ---
 cd redteam
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
-PYTHONPATH=src python run_all.py        # genere traces, modeles, exemples adv., rapports
+PYTHONPATH=src python run_all.py
 cd ..
 
-# --- Partie Blue (a implementer) ---
+# --- Partie Blue (fonctionnelle) ---
 cd blueteam
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
-PYTHONPATH=src python run_all.py        # affiche l'avancement [OK]/[A FAIRE]
+PYTHONPATH=src python run_all.py
 ```
 
 > Le binome Blue s'appuie sur les livrables Red (flux, domaines, exemples
@@ -60,11 +60,3 @@ PYTHONPATH=src python run_all.py        # affiche l'avancement [OK]/[A FAIRE]
                                              │
  Robustesse : Red attaque (evasion) -> Blue defend -> re-mesure avant/apres (R3)
 ```
-
-## Documents cles
-
-- Cahier des charges : `Projet-AI.pdf`
-- Rapport de robustesse (Red) : [`redteam/reports/robustness_report.md`](redteam/reports/robustness_report.md)
-- Resultats (Red) : [`redteam/reports/RESULTS.md`](redteam/reports/RESULTS.md)
-- Journal d'experiences (Red) : [`redteam/reports/experiment_journal.md`](redteam/reports/experiment_journal.md)
-- Fiche de contributions : [`redteam/docs/contributions.md`](redteam/docs/contributions.md)
