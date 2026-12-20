@@ -14,17 +14,17 @@ analyser les tests offensifs (Red), et pour detecter, prioriser et repondre (Blu
 
 ## Structure du depot
 
-| Dossier | Partie | Contenu | Etat |
-| --- | --- | --- | --- |
-| [`redteam/`](redteam/README.md) | **Red Team** | Attaques comportementales (balisage C2, tunneling DNS/DGA, exfil lente), assistant IA de detection de domaines, attaque adversariale & robustesse (E1–E4), mini-exemple PyTorch | ✅ Complet |
-| [`blueteam/`](blueteam/README.md) | **Blue Team** | Preparation des donnees (B), detection IA (C), SOAR (D), mini-RL (7.6), defense adversariale (E5/E6), dashboard | 🔧 Squelette a completer |
+| Dossier                           | Partie        | Contenu                                                                                                                                                                         | Etat      |
+| --------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| [`redteam/`](redteam/README.md)   | **Red Team**  | Attaques comportementales (balisage C2, tunneling DNS/DGA, exfil lente), assistant IA de detection de domaines, attaque adversariale & robustesse (E1–E4), mini-exemple PyTorch | ✅ Complet |
+| [`blueteam/`](blueteam/README.md) | **Blue Team** | Preparation des donnees (B), detection IA (C), SOAR (D), mini-RL (7.6), defense adversariale (E5/E6), dashboard                                                                 | ✅ Complet |
 
 Chaque partie a son propre `README.md`, ses dependances et son `run_all.py`.
 
 ## Equipe
 
 - **Binome Red Team :** Abdelkhalek AIT-IDIR & Zineb BOULAHBACH
-- **Binome Blue Team :** _(a completer)_
+- **Binome Blue Team :** Asmae KADDAR & Malak BELBACHIR
 
 ## Demarrage rapide
 
