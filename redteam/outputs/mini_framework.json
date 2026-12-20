@@ -1,7 +1,7 @@
 {
-  "framework": "pytorch",
-  "epochs": 60,
-  "final_loss": 0.0097,
-  "f1": 0.9935,
-  "accuracy": 0.9967
+  "framework": "numpy_fallback",
+  "epochs": 300,
+  "final_loss": 0.0704,
+  "f1": 0.9474,
+  "accuracy": 0.9742
 }

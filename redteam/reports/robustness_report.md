@@ -4,7 +4,7 @@
 **Binome Red Team :** Abdelkhalek AIT-IDIR & Zineb BOULAHBACH
 **Perimetre :** modules E1 a E4 (menace, perturbations, mesure). La defense
 (E5/E6) et l'evaluation finale conjointe relevent du binome Blue.
-**Genere le :** 2026-12-18 (chiffres issus des executions).
+**Genere le :** 2026-12-19 (chiffres issus des executions).
 
 ---
 

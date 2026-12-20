@@ -1,0 +1,10 @@
+{
+  "target": "hardened_detector (Blue, entrainement adversarial)",
+  "n_attacked": 800,
+  "n_evaded": 50,
+  "evasion_rate": 0.0625,
+  "pct_valid": 1.0,
+  "mean_linf_rel": 0.2497,
+  "evasion_rate_vs_undefended_mlp": 0.1412,
+  "rel_budget": 0.25
+}

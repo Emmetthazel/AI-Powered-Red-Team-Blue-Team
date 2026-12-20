@@ -1,6 +1,6 @@
 # Resultats - Binome Red Team
 
-_Genere automatiquement le 2026-12-18 a partir des executions (outputs/*.json)._
+_Genere automatiquement le 2026-12-19 a partir des executions (outputs/*.json)._
 
 ## Module A - Assistant IA : detection de domaines DGA / tunnel (A2 / A4)
 
@@ -80,4 +80,4 @@ _8400 ex. entrainement / 3600 test._
 
 | Framework | F1 | Accuracy | Loss finale |
 | --- | --- | --- | --- |
-| pytorch | 0.9935 | 0.9967 | 0.0097 |
+| numpy_fallback | 0.9474 | 0.9742 | 0.0704 |
