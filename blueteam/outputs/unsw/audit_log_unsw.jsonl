@@ -1,0 +1,662 @@
+[
+  {
+    "id": "ALR-0001",
+    "prediction": "attaque (Generic)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "blocage_signature",
+    "heure": "2026-12-24T17:00:00+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0001 ouvert : attaque Generic detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "blocage_signature",
+        "detail": "Blocage FICTIF par signature propose. Non applique : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0002",
+    "prediction": "attaque (Reconnaissance)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "surveillance_renforcee",
+    "heure": "2026-12-24T17:00:37+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0002 ouvert : attaque Reconnaissance detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "surveillance_renforcee",
+        "detail": "Surveillance renforcee FICTIVE de la source activee (journalisation). Non appliquee. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0003",
+    "prediction": "attaque (Exploits)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "isolation_hote",
+    "heure": "2026-12-24T17:01:14+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0003 ouvert : attaque Exploits detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "isolation_hote",
+        "detail": "Isolation FICTIVE de l'hote compromis proposee. Non appliquee : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0004",
+    "prediction": "attaque (Generic)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "blocage_signature",
+    "heure": "2026-12-24T17:01:51+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0004 ouvert : attaque Generic detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "blocage_signature",
+        "detail": "Blocage FICTIF par signature propose. Non applique : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0005",
+    "prediction": "attaque (Generic)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "blocage_signature",
+    "heure": "2026-12-24T17:02:28+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0005 ouvert : attaque Generic detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "blocage_signature",
+        "detail": "Blocage FICTIF par signature propose. Non applique : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0006",
+    "prediction": "attaque (DoS)",
+    "confidence": 0.942,
+    "priority": 4,
+    "playbook": "limitation_debit",
+    "heure": "2026-12-24T17:03:05+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0006 ouvert : attaque DoS detectee (confiance 0.94). [SIMULE]"
+      },
+      {
+        "action": "limitation_debit",
+        "detail": "Limitation de debit FICTIVE proposee sur la source (anti-DoS). Non appliquee. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0007",
+    "prediction": "attaque (Generic)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "blocage_signature",
+    "heure": "2026-12-24T17:03:42+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0007 ouvert : attaque Generic detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "blocage_signature",
+        "detail": "Blocage FICTIF par signature propose. Non applique : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0008",
+    "prediction": "attaque (Generic)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "blocage_signature",
+    "heure": "2026-12-24T17:04:19+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0008 ouvert : attaque Generic detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "blocage_signature",
+        "detail": "Blocage FICTIF par signature propose. Non applique : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0009",
+    "prediction": "attaque (Exploits)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "isolation_hote",
+    "heure": "2026-12-24T17:04:56+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0009 ouvert : attaque Exploits detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "isolation_hote",
+        "detail": "Isolation FICTIVE de l'hote compromis proposee. Non appliquee : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0010",
+    "prediction": "attaque (Exploits)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "isolation_hote",
+    "heure": "2026-12-24T17:05:33+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0010 ouvert : attaque Exploits detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "isolation_hote",
+        "detail": "Isolation FICTIVE de l'hote compromis proposee. Non appliquee : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0011",
+    "prediction": "attaque (Generic)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "blocage_signature",
+    "heure": "2026-12-24T17:06:10+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0011 ouvert : attaque Generic detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "blocage_signature",
+        "detail": "Blocage FICTIF par signature propose. Non applique : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0012",
+    "prediction": "attaque (Exploits)",
+    "confidence": 0.925,
+    "priority": 4,
+    "playbook": "isolation_hote",
+    "heure": "2026-12-24T17:06:47+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0012 ouvert : attaque Exploits detectee (confiance 0.93). [SIMULE]"
+      },
+      {
+        "action": "isolation_hote",
+        "detail": "Isolation FICTIVE de l'hote compromis proposee. Non appliquee : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0013",
+    "prediction": "attaque (Fuzzers)",
+    "confidence": 0.717,
+    "priority": 3,
+    "playbook": "surveillance_renforcee",
+    "heure": "2026-12-24T17:07:24+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0013 ouvert : attaque Fuzzers detectee (confiance 0.72). [SIMULE]"
+      },
+      {
+        "action": "surveillance_renforcee",
+        "detail": "Surveillance renforcee FICTIVE de la source activee (journalisation). Non appliquee. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0014",
+    "prediction": "attaque (Exploits)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "isolation_hote",
+    "heure": "2026-12-24T17:08:01+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0014 ouvert : attaque Exploits detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "isolation_hote",
+        "detail": "Isolation FICTIVE de l'hote compromis proposee. Non appliquee : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0015",
+    "prediction": "attaque (Generic)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "blocage_signature",
+    "heure": "2026-12-24T17:08:38+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0015 ouvert : attaque Generic detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "blocage_signature",
+        "detail": "Blocage FICTIF par signature propose. Non applique : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0016",
+    "prediction": "attaque (Generic)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "blocage_signature",
+    "heure": "2026-12-24T17:09:15+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0016 ouvert : attaque Generic detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "blocage_signature",
+        "detail": "Blocage FICTIF par signature propose. Non applique : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0017",
+    "prediction": "attaque (DoS)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "limitation_debit",
+    "heure": "2026-12-24T17:09:52+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0017 ouvert : attaque DoS detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "limitation_debit",
+        "detail": "Limitation de debit FICTIVE proposee sur la source (anti-DoS). Non appliquee. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0018",
+    "prediction": "attaque (Generic)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "blocage_signature",
+    "heure": "2026-12-24T17:10:29+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0018 ouvert : attaque Generic detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "blocage_signature",
+        "detail": "Blocage FICTIF par signature propose. Non applique : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0019",
+    "prediction": "attaque (Exploits)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "isolation_hote",
+    "heure": "2026-12-24T17:11:06+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0019 ouvert : attaque Exploits detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "isolation_hote",
+        "detail": "Isolation FICTIVE de l'hote compromis proposee. Non appliquee : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0020",
+    "prediction": "attaque (Generic)",
+    "confidence": 0.975,
+    "priority": 4,
+    "playbook": "blocage_signature",
+    "heure": "2026-12-24T17:11:43+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0020 ouvert : attaque Generic detectee (confiance 0.97). [SIMULE]"
+      },
+      {
+        "action": "blocage_signature",
+        "detail": "Blocage FICTIF par signature propose. Non applique : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0021",
+    "prediction": "attaque (Generic)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "blocage_signature",
+    "heure": "2026-12-24T17:12:20+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0021 ouvert : attaque Generic detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "blocage_signature",
+        "detail": "Blocage FICTIF par signature propose. Non applique : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0022",
+    "prediction": "attaque (Exploits)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "isolation_hote",
+    "heure": "2026-12-24T17:12:57+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0022 ouvert : attaque Exploits detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "isolation_hote",
+        "detail": "Isolation FICTIVE de l'hote compromis proposee. Non appliquee : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0023",
+    "prediction": "attaque (Exploits)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "isolation_hote",
+    "heure": "2026-12-24T17:13:34+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0023 ouvert : attaque Exploits detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "isolation_hote",
+        "detail": "Isolation FICTIVE de l'hote compromis proposee. Non appliquee : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0024",
+    "prediction": "attaque (Exploits)",
+    "confidence": 0.992,
+    "priority": 4,
+    "playbook": "isolation_hote",
+    "heure": "2026-12-24T17:14:11+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0024 ouvert : attaque Exploits detectee (confiance 0.99). [SIMULE]"
+      },
+      {
+        "action": "isolation_hote",
+        "detail": "Isolation FICTIVE de l'hote compromis proposee. Non appliquee : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0025",
+    "prediction": "attaque (Backdoor)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "isolation_hote",
+    "heure": "2026-12-24T17:14:48+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0025 ouvert : attaque Backdoor detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "isolation_hote",
+        "detail": "Isolation FICTIVE de l'hote compromis proposee. Non appliquee : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0026",
+    "prediction": "attaque (Generic)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "blocage_signature",
+    "heure": "2026-12-24T17:15:25+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0026 ouvert : attaque Generic detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "blocage_signature",
+        "detail": "Blocage FICTIF par signature propose. Non applique : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0027",
+    "prediction": "attaque (Generic)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "blocage_signature",
+    "heure": "2026-12-24T17:16:02+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0027 ouvert : attaque Generic detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "blocage_signature",
+        "detail": "Blocage FICTIF par signature propose. Non applique : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0028",
+    "prediction": "attaque (Backdoor)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "isolation_hote",
+    "heure": "2026-12-24T17:16:39+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0028 ouvert : attaque Backdoor detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "isolation_hote",
+        "detail": "Isolation FICTIVE de l'hote compromis proposee. Non appliquee : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0029",
+    "prediction": "attaque (Exploits)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "isolation_hote",
+    "heure": "2026-12-24T17:17:16+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0029 ouvert : attaque Exploits detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "isolation_hote",
+        "detail": "Isolation FICTIVE de l'hote compromis proposee. Non appliquee : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  },
+  {
+    "id": "ALR-0030",
+    "prediction": "attaque (Generic)",
+    "confidence": 1.0,
+    "priority": 4,
+    "playbook": "blocage_signature",
+    "heure": "2026-12-24T17:17:53+00:00",
+    "actions": [
+      {
+        "action": "open_ticket",
+        "detail": "Ticket ALR-0030 ouvert : attaque Generic detectee (confiance 1.00). [SIMULE]"
+      },
+      {
+        "action": "blocage_signature",
+        "detail": "Blocage FICTIF par signature propose. Non applique : attend validation analyste. [SIMULE]"
+      },
+      {
+        "action": "escalate",
+        "detail": "Escalade a un analyste niveau 2 pour decision. [SIMULE]"
+      }
+    ]
+  }
+]

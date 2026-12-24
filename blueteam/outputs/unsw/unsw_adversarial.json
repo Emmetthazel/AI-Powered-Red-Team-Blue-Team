@@ -1,0 +1,124 @@
+{
+  "dataset": "UNSW-NB15 (public)",
+  "cible": "MLP (64,32), sklearn ; attaque sans gradient sous contraintes",
+  "mutable_features": [
+    "dur",
+    "spkts",
+    "sbytes",
+    "sttl",
+    "sload",
+    "sinpkt",
+    "sjit",
+    "smean",
+    "rate"
+  ],
+  "immutable_note": "categoriel + ct_* + poignee TCP + cote destination (d*) figes",
+  "rel_budget": 0.25,
+  "max_iters": 60,
+  "candidates": 24,
+  "evasion": {
+    "target": "MLP non durci",
+    "n_attacked": 800,
+    "n_evaded": 29,
+    "evasion_rate": 0.0362,
+    "pct_valid": 1.0,
+    "mean_iters": 57.95,
+    "mean_linf_rel": 0.25
+  },
+  "avant_apres_sur_attaquees": {
+    "avant": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "fn_rate": 0.0,
+      "accuracy": 1.0
+    },
+    "apres": {
+      "recall": 0.9637,
+      "precision": 1.0,
+      "f1": 0.9815,
+      "fn_rate": 0.0363,
+      "accuracy": 0.9637
+    }
+  },
+  "avant_apres_complet": {
+    "avant": {
+      "recall": 0.9491,
+      "precision": 0.9536,
+      "f1": 0.9513,
+      "fn_rate": 0.0509,
+      "accuracy": 0.9379
+    },
+    "apres": {
+      "recall": 0.9485,
+      "precision": 0.9535,
+      "f1": 0.951,
+      "fn_rate": 0.0515,
+      "accuracy": 0.9376
+    }
+  },
+  "defense": {
+    "avant": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "fn_rate": 0.0,
+      "accuracy": 1.0
+    },
+    "apres": {
+      "recall": 0.96,
+      "precision": 1.0,
+      "f1": 0.9796,
+      "fn_rate": 0.04,
+      "accuracy": 0.96
+    },
+    "defense": {
+      "recall": 0.98,
+      "precision": 1.0,
+      "f1": 0.9899,
+      "fn_rate": 0.02,
+      "accuracy": 0.98
+    },
+    "defense_donnees_propres": {
+      "recall": 0.99,
+      "precision": 1.0,
+      "f1": 0.995,
+      "fn_rate": 0.01,
+      "accuracy": 0.99
+    },
+    "n_eval": 400,
+    "reference_random_forest": {
+      "donnees_propres": {
+        "recall": 0.99,
+        "precision": 1.0,
+        "f1": 0.995,
+        "fn_rate": 0.01,
+        "accuracy": 0.99
+      },
+      "apres_attaque": {
+        "recall": 0.9875,
+        "precision": 1.0,
+        "f1": 0.9937,
+        "fn_rate": 0.0125,
+        "accuracy": 0.9875
+      }
+    }
+  },
+  "r3": {
+    "target": "MLP durci (entrainement adversarial)",
+    "n_attacked": 800,
+    "n_evaded": 25,
+    "evasion_rate": 0.0312,
+    "pct_valid": 1.0,
+    "mean_iters": 58.22,
+    "mean_linf_rel": 0.25,
+    "evasion_rate_vs_undefended_mlp": 0.0362
+  },
+  "mlp_propre": {
+    "recall": 0.9491,
+    "precision": 0.9536,
+    "f1": 0.9513,
+    "fn_rate": 0.0509,
+    "accuracy": 0.9379
+  }
+}

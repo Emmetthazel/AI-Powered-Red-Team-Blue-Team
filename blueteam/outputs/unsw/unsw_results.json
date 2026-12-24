@@ -1,0 +1,110 @@
+{
+  "dataset": "UNSW-NB15 (public)",
+  "total": 257673,
+  "attaques": 164673,
+  "pct_attaques": 63.9,
+  "n_features": 57,
+  "train": 180371,
+  "test": 77302,
+  "modeles": {
+    "Régression logistique": {
+      "exactitude": 0.9037,
+      "precision": 0.8908,
+      "rappel": 0.9679,
+      "f1": 0.9278,
+      "confusion": [
+        [
+          22040,
+          5860
+        ],
+        [
+          1586,
+          47816
+        ]
+      ]
+    },
+    "Random Forest": {
+      "exactitude": 0.9502,
+      "precision": 0.9628,
+      "rappel": 0.9592,
+      "f1": 0.961,
+      "confusion": [
+        [
+          26067,
+          1833
+        ],
+        [
+          2016,
+          47386
+        ]
+      ]
+    },
+    "Isolation Forest": {
+      "exactitude": 0.7483,
+      "precision": 0.7721,
+      "rappel": 0.86,
+      "f1": 0.8137,
+      "confusion": [
+        [
+          15359,
+          12541
+        ],
+        [
+          6918,
+          42484
+        ]
+      ]
+    },
+    "MLP (TensorFlow)": {
+      "exactitude": 0.9249,
+      "precision": 0.9332,
+      "rappel": 0.9505,
+      "f1": 0.9418,
+      "confusion": [
+        [
+          24541,
+          3359
+        ],
+        [
+          2444,
+          46958
+        ]
+      ]
+    }
+  },
+  "shap_top": [
+    [
+      "sttl",
+      0.0842
+    ],
+    [
+      "ct_state_ttl",
+      0.0541
+    ],
+    [
+      "dttl",
+      0.0379
+    ],
+    [
+      "sload",
+      0.0211
+    ],
+    [
+      "dpkts",
+      0.0208
+    ],
+    [
+      "smean",
+      0.0201
+    ],
+    [
+      "ct_srv_dst",
+      0.0198
+    ],
+    [
+      "sbytes",
+      0.0197
+    ]
+  ],
+  "best_model": "Random Forest"
+}

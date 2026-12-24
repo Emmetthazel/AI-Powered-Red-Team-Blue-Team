@@ -1,93 +1,53 @@
-<!doctype html><html lang='fr'><meta charset='utf-8'><title>Dashboard Blue Team</title><style>body{font-family:system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem}.t{border-collapse:collapse;margin:.6rem 0}.t td,.t th{padding:.3rem .7rem;border-bottom:1px solid #ddd;text-align:left}.c{color:#666}.warn{color:#b45309}.r{display:flex;align-items:center;gap:.6rem;margin:.2rem 0}.l{width:230px}.b{height:14px;background:#2563eb;border-radius:3px;display:inline-block}.v{color:#444;font-size:.85rem}</style><body><h1>Blue Team : detecter, repondre, resister</h1>
-<p class='c'>Laboratoire isole, donnees synthetiques, reponses simulees.</p>
-<h2>1. Donnees et scenarios</h2>
-<p><b>12000</b> flux, dont <b>3079</b> attaques (25.7%).</p>
-<div class='g'><div class='r'><span class='l'>normal</span><span class='b' style='width:100%'></span><span class='v'>8921</span></div><div class='r'><span class='l'>c2_beacon</span><span class='b' style='width:14%'></span><span class='v'>1288</span></div><div class='r'><span class='l'>dns_tunnel</span><span class='b' style='width:12%'></span><span class='v'>1048</span></div><div class='r'><span class='l'>slow_exfil</span><span class='b' style='width:8%'></span><span class='v'>743</span></div></div>
-<table class="dataframe t">
-  <thead>
-    <tr style="text-align: right;">
-      <th>attack_type</th>
-      <th>iat_cv</th>
-      <th>dns_entropy</th>
-      <th>src_bytes</th>
-      <th>dst_bytes</th>
-      <th>conn_count</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>c2_beacon</td>
-      <td>0.37</td>
-      <td>0.17</td>
-      <td>980.80</td>
-      <td>1939.50</td>
-      <td>82.49</td>
-    </tr>
-    <tr>
-      <td>dns_tunnel</td>
-      <td>0.77</td>
-      <td>3.02</td>
-      <td>4830.02</td>
-      <td>1745.23</td>
-      <td>42.06</td>
-    </tr>
-    <tr>
-      <td>normal</td>
-      <td>0.96</td>
-      <td>0.53</td>
-      <td>1142.93</td>
-      <td>3482.84</td>
-      <td>5.95</td>
-    </tr>
-    <tr>
-      <td>slow_exfil</td>
-      <td>0.65</td>
-      <td>0.17</td>
-      <td>14414.85</td>
-      <td>1263.31</td>
-      <td>4.34</td>
-    </tr>
-  </tbody>
-</table>
+<!doctype html><html lang='fr'><meta charset='utf-8'><title>Dashboard Blue Team — UNSW-NB15</title><style>body{font-family:system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem;color:#16263F}h1{color:#16263F}h2{color:#2E6FBF;border-bottom:2px solid #E6ECF4;padding-bottom:.2rem;margin-top:1.6rem}h3{color:#16263F;font-size:1.02rem}.t{border-collapse:collapse;margin:.6rem 0;font-size:.92rem}.t td,.t th{padding:.3rem .7rem;border-bottom:1px solid #E6ECF4;text-align:left}.t th{color:#2E6FBF}.c{color:#566980}.warn{color:#b45309}code{background:#EDF4FC;padding:.1rem .3rem;border-radius:3px}.r{display:flex;align-items:center;gap:.6rem;margin:.25rem 0}.l{width:150px;font-size:.9rem}.b{height:14px;background:#2E6FBF;border-radius:3px;display:inline-block}.v{color:#566980;font-size:.85rem}</style><body><h1>Blue Team : detecter, repondre, resister</h1>
+<p class='c'>Jeu public UNSW-NB15 (257 673 flux reels) · detection par IA · reponses simulees.</p>
+<h2>1. Donnees : UNSW-NB15</h2>
+<p><b>257673</b> flux reels, dont <b>164673</b> attaques (<b>63.9%</b>), 9 familles · 57 variables apres encodage.</p>
+<div class='g'><div class='r'><span class='l'>Normal</span><span class='b' style='width:100%'></span><span class='v'>93000</span></div><div class='r'><span class='l'>Generic</span><span class='b' style='width:63%'></span><span class='v'>58871</span></div><div class='r'><span class='l'>Exploits</span><span class='b' style='width:48%'></span><span class='v'>44525</span></div><div class='r'><span class='l'>Fuzzers</span><span class='b' style='width:26%'></span><span class='v'>24246</span></div><div class='r'><span class='l'>DoS</span><span class='b' style='width:18%'></span><span class='v'>16353</span></div><div class='r'><span class='l'>Reconnaissance</span><span class='b' style='width:15%'></span><span class='v'>13987</span></div><div class='r'><span class='l'>Analysis</span><span class='b' style='width:3%'></span><span class='v'>2677</span></div><div class='r'><span class='l'>Backdoor</span><span class='b' style='width:3%'></span><span class='v'>2329</span></div><div class='r'><span class='l'>Shellcode</span><span class='b' style='width:2%'></span><span class='v'>1511</span></div><div class='r'><span class='l'>Worms</span><span class='b' style='width:0%'></span><span class='v'>174</span></div></div>
 <h2>2. Predictions et alertes</h2>
+<p>Quatre detecteurs sur le jeu de test UNSW-NB15 (4 metriques) :</p>
 <table class="dataframe t">
   <thead>
     <tr style="text-align: right;">
       <th>modele</th>
-      <th>type</th>
-      <th>f1_unseen</th>
-      <th>rappel_unseen</th>
+      <th>exactitude</th>
+      <th>precision</th>
+      <th>rappel</th>
+      <th>F1</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>LogisticRegression</td>
-      <td>supervise</td>
-      <td>0.9792</td>
-      <td>0.9828</td>
+      <td>Régression logistique</td>
+      <td>0.9037</td>
+      <td>0.8908</td>
+      <td>0.9679</td>
+      <td>0.9278</td>
     </tr>
     <tr>
-      <td>RandomForest</td>
-      <td>supervise</td>
-      <td>0.9997</td>
-      <td>0.9994</td>
+      <td>Random Forest</td>
+      <td>0.9502</td>
+      <td>0.9628</td>
+      <td>0.9592</td>
+      <td>0.9610</td>
     </tr>
     <tr>
-      <td>IsolationForest</td>
-      <td>non supervise</td>
-      <td>0.6079</td>
-      <td>0.6033</td>
+      <td>Isolation Forest</td>
+      <td>0.7483</td>
+      <td>0.7721</td>
+      <td>0.8600</td>
+      <td>0.8137</td>
     </tr>
     <tr>
-      <td>MLP (Keras)</td>
-      <td>reseau de neurones</td>
-      <td>0.9990</td>
-      <td>1.0000</td>
+      <td>MLP (TensorFlow)</td>
+      <td>0.9249</td>
+      <td>0.9332</td>
+      <td>0.9505</td>
+      <td>0.9418</td>
     </tr>
   </tbody>
 </table>
-<div class='g'><div class='r'><span class='l'>LogisticRegression</span><span class='b' style='width:98%'></span><span class='v'>0.9792</span></div><div class='r'><span class='l'>RandomForest</span><span class='b' style='width:100%'></span><span class='v'>0.9997</span></div><div class='r'><span class='l'>IsolationForest</span><span class='b' style='width:61%'></span><span class='v'>0.6079</span></div><div class='r'><span class='l'>MLP (Keras)</span><span class='b' style='width:100%'></span><span class='v'>0.999</span></div></div>
-<h3>Matrice de confusion (Random Forest, flux jamais vus)</h3>
+<div class='g'><div class='r'><span class='l'>Régression logistique</span><span class='b' style='width:97%'></span><span class='v'>0.9278</span></div><div class='r'><span class='l'>Random Forest</span><span class='b' style='width:100%'></span><span class='v'>0.961</span></div><div class='r'><span class='l'>Isolation Forest</span><span class='b' style='width:85%'></span><span class='v'>0.8137</span></div><div class='r'><span class='l'>MLP (TensorFlow)</span><span class='b' style='width:98%'></span><span class='v'>0.9418</span></div></div>
+<h3>Matrice de confusion (Random Forest, jeu de test UNSW-NB15)</h3>
 <table class="dataframe t">
   <thead>
     <tr style="text-align: right;">
@@ -99,16 +59,17 @@
   <tbody>
     <tr>
       <th>vrai : normal</th>
-      <td>8859</td>
-      <td>0</td>
+      <td>26067</td>
+      <td>1833</td>
     </tr>
     <tr>
       <th>vrai : attaque</th>
-      <td>2</td>
-      <td>3139</td>
+      <td>2016</td>
+      <td>47386</td>
     </tr>
   </tbody>
 </table>
+<h3>Alertes priorisees (detecteur Random Forest sur UNSW)</h3>
 <table class="dataframe t">
   <thead>
     <tr style="text-align: right;">
@@ -122,293 +83,242 @@
   <tbody>
     <tr>
       <td>ALR-0001</td>
-      <td>attaque (type c2_beacon, confiance 1.00)</td>
+      <td>attaque (famille Generic, confiance 1.00)</td>
       <td>4</td>
-      <td>c2_beacon</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>blocage_signature</td>
+      <td>2026-12-24T17:00:00+00:00</td>
     </tr>
     <tr>
       <td>ALR-0002</td>
-      <td>attaque (type dns_tunnel, confiance 1.00)</td>
+      <td>attaque (famille Reconnaissance, confiance 1.00)</td>
       <td>4</td>
-      <td>dns_tunnel</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>surveillance_renforcee</td>
+      <td>2026-12-24T17:00:37+00:00</td>
     </tr>
     <tr>
       <td>ALR-0003</td>
-      <td>attaque (type c2_beacon, confiance 0.91)</td>
+      <td>attaque (famille Exploits, confiance 1.00)</td>
       <td>4</td>
-      <td>c2_beacon</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>isolation_hote</td>
+      <td>2026-12-24T17:01:14+00:00</td>
     </tr>
     <tr>
       <td>ALR-0004</td>
-      <td>attaque (type dns_tunnel, confiance 1.00)</td>
+      <td>attaque (famille Generic, confiance 1.00)</td>
       <td>4</td>
-      <td>dns_tunnel</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>blocage_signature</td>
+      <td>2026-12-24T17:01:51+00:00</td>
     </tr>
     <tr>
       <td>ALR-0005</td>
-      <td>attaque (type c2_beacon, confiance 1.00)</td>
+      <td>attaque (famille Generic, confiance 1.00)</td>
       <td>4</td>
-      <td>c2_beacon</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>blocage_signature</td>
+      <td>2026-12-24T17:02:28+00:00</td>
     </tr>
     <tr>
       <td>ALR-0006</td>
-      <td>attaque (type dns_tunnel, confiance 1.00)</td>
+      <td>attaque (famille DoS, confiance 0.94)</td>
       <td>4</td>
-      <td>dns_tunnel</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>limitation_debit</td>
+      <td>2026-12-24T17:03:05+00:00</td>
     </tr>
     <tr>
       <td>ALR-0007</td>
-      <td>attaque (type dns_tunnel, confiance 0.70)</td>
+      <td>attaque (famille Generic, confiance 1.00)</td>
       <td>4</td>
-      <td>dns_tunnel</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>blocage_signature</td>
+      <td>2026-12-24T17:03:42+00:00</td>
     </tr>
     <tr>
       <td>ALR-0008</td>
-      <td>attaque (type slow_exfil, confiance 1.00)</td>
+      <td>attaque (famille Generic, confiance 1.00)</td>
       <td>4</td>
-      <td>defaut</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>blocage_signature</td>
+      <td>2026-12-24T17:04:19+00:00</td>
     </tr>
     <tr>
       <td>ALR-0009</td>
-      <td>attaque (type c2_beacon, confiance 1.00)</td>
+      <td>attaque (famille Exploits, confiance 1.00)</td>
       <td>4</td>
-      <td>c2_beacon</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>isolation_hote</td>
+      <td>2026-12-24T17:04:56+00:00</td>
     </tr>
     <tr>
       <td>ALR-0010</td>
-      <td>attaque (type dns_tunnel, confiance 1.00)</td>
+      <td>attaque (famille Exploits, confiance 1.00)</td>
       <td>4</td>
-      <td>dns_tunnel</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>isolation_hote</td>
+      <td>2026-12-24T17:05:33+00:00</td>
     </tr>
     <tr>
       <td>ALR-0011</td>
-      <td>attaque (type dns_tunnel, confiance 1.00)</td>
+      <td>attaque (famille Generic, confiance 1.00)</td>
       <td>4</td>
-      <td>dns_tunnel</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>blocage_signature</td>
+      <td>2026-12-24T17:06:10+00:00</td>
     </tr>
     <tr>
       <td>ALR-0012</td>
-      <td>attaque (type c2_beacon, confiance 0.99)</td>
+      <td>attaque (famille Exploits, confiance 0.93)</td>
       <td>4</td>
-      <td>c2_beacon</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>isolation_hote</td>
+      <td>2026-12-24T17:06:47+00:00</td>
     </tr>
     <tr>
       <td>ALR-0013</td>
-      <td>attaque (type c2_beacon, confiance 1.00)</td>
-      <td>4</td>
-      <td>c2_beacon</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>attaque (famille Fuzzers, confiance 0.72)</td>
+      <td>3</td>
+      <td>surveillance_renforcee</td>
+      <td>2026-12-24T17:07:24+00:00</td>
     </tr>
     <tr>
       <td>ALR-0014</td>
-      <td>attaque (type slow_exfil, confiance 1.00)</td>
+      <td>attaque (famille Exploits, confiance 1.00)</td>
       <td>4</td>
-      <td>defaut</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>isolation_hote</td>
+      <td>2026-12-24T17:08:01+00:00</td>
     </tr>
     <tr>
       <td>ALR-0015</td>
-      <td>attaque (type c2_beacon, confiance 1.00)</td>
+      <td>attaque (famille Generic, confiance 1.00)</td>
       <td>4</td>
-      <td>c2_beacon</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>blocage_signature</td>
+      <td>2026-12-24T17:08:38+00:00</td>
     </tr>
     <tr>
       <td>ALR-0016</td>
-      <td>attaque (type dns_tunnel, confiance 1.00)</td>
+      <td>attaque (famille Generic, confiance 1.00)</td>
       <td>4</td>
-      <td>dns_tunnel</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>blocage_signature</td>
+      <td>2026-12-24T17:09:15+00:00</td>
     </tr>
     <tr>
       <td>ALR-0017</td>
-      <td>attaque (type slow_exfil, confiance 0.99)</td>
+      <td>attaque (famille DoS, confiance 1.00)</td>
       <td>4</td>
-      <td>defaut</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>limitation_debit</td>
+      <td>2026-12-24T17:09:52+00:00</td>
     </tr>
     <tr>
       <td>ALR-0018</td>
-      <td>attaque (type slow_exfil, confiance 0.84)</td>
+      <td>attaque (famille Generic, confiance 1.00)</td>
       <td>4</td>
-      <td>defaut</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>blocage_signature</td>
+      <td>2026-12-24T17:10:29+00:00</td>
     </tr>
     <tr>
       <td>ALR-0019</td>
-      <td>attaque (type dns_tunnel, confiance 1.00)</td>
+      <td>attaque (famille Exploits, confiance 1.00)</td>
       <td>4</td>
-      <td>dns_tunnel</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>isolation_hote</td>
+      <td>2026-12-24T17:11:06+00:00</td>
     </tr>
     <tr>
       <td>ALR-0020</td>
-      <td>attaque (type slow_exfil, confiance 0.98)</td>
+      <td>attaque (famille Generic, confiance 0.97)</td>
       <td>4</td>
-      <td>defaut</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>blocage_signature</td>
+      <td>2026-12-24T17:11:43+00:00</td>
     </tr>
     <tr>
       <td>ALR-0021</td>
-      <td>attaque (type slow_exfil, confiance 1.00)</td>
+      <td>attaque (famille Generic, confiance 1.00)</td>
       <td>4</td>
-      <td>defaut</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>blocage_signature</td>
+      <td>2026-12-24T17:12:20+00:00</td>
     </tr>
     <tr>
       <td>ALR-0022</td>
-      <td>attaque (type c2_beacon, confiance 1.00)</td>
+      <td>attaque (famille Exploits, confiance 1.00)</td>
       <td>4</td>
-      <td>c2_beacon</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>isolation_hote</td>
+      <td>2026-12-24T17:12:57+00:00</td>
     </tr>
     <tr>
       <td>ALR-0023</td>
-      <td>attaque (type slow_exfil, confiance 0.91)</td>
+      <td>attaque (famille Exploits, confiance 1.00)</td>
       <td>4</td>
-      <td>defaut</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>isolation_hote</td>
+      <td>2026-12-24T17:13:34+00:00</td>
     </tr>
     <tr>
       <td>ALR-0024</td>
-      <td>attaque (type c2_beacon, confiance 1.00)</td>
+      <td>attaque (famille Exploits, confiance 0.99)</td>
       <td>4</td>
-      <td>c2_beacon</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>isolation_hote</td>
+      <td>2026-12-24T17:14:11+00:00</td>
     </tr>
     <tr>
       <td>ALR-0025</td>
-      <td>attaque (type dns_tunnel, confiance 1.00)</td>
+      <td>attaque (famille Backdoor, confiance 1.00)</td>
       <td>4</td>
-      <td>dns_tunnel</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>isolation_hote</td>
+      <td>2026-12-24T17:14:48+00:00</td>
     </tr>
     <tr>
       <td>ALR-0026</td>
-      <td>attaque (type dns_tunnel, confiance 1.00)</td>
+      <td>attaque (famille Generic, confiance 1.00)</td>
       <td>4</td>
-      <td>dns_tunnel</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>blocage_signature</td>
+      <td>2026-12-24T17:15:25+00:00</td>
     </tr>
     <tr>
       <td>ALR-0027</td>
-      <td>attaque (type c2_beacon, confiance 1.00)</td>
+      <td>attaque (famille Generic, confiance 1.00)</td>
       <td>4</td>
-      <td>c2_beacon</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>blocage_signature</td>
+      <td>2026-12-24T17:16:02+00:00</td>
     </tr>
     <tr>
       <td>ALR-0028</td>
-      <td>attaque (type slow_exfil, confiance 1.00)</td>
+      <td>attaque (famille Backdoor, confiance 1.00)</td>
       <td>4</td>
-      <td>defaut</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>isolation_hote</td>
+      <td>2026-12-24T17:16:39+00:00</td>
     </tr>
     <tr>
       <td>ALR-0029</td>
-      <td>attaque (type dns_tunnel, confiance 0.99)</td>
+      <td>attaque (famille Exploits, confiance 1.00)</td>
       <td>4</td>
-      <td>dns_tunnel</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>isolation_hote</td>
+      <td>2026-12-24T17:17:16+00:00</td>
     </tr>
     <tr>
       <td>ALR-0030</td>
-      <td>attaque (type slow_exfil, confiance 0.99)</td>
+      <td>attaque (famille Generic, confiance 1.00)</td>
       <td>4</td>
-      <td>defaut</td>
-      <td>2026-12-19T12:37:16+00:00</td>
-    </tr>
-    <tr>
-      <td>ALR-0031</td>
-      <td>attaque (type dns_tunnel, confiance 0.80)</td>
-      <td>4</td>
-      <td>dns_tunnel</td>
-      <td>2026-12-19T12:37:16+00:00</td>
-    </tr>
-    <tr>
-      <td>ALR-0032</td>
-      <td>attaque (type c2_beacon, confiance 1.00)</td>
-      <td>4</td>
-      <td>c2_beacon</td>
-      <td>2026-12-19T12:37:16+00:00</td>
-    </tr>
-    <tr>
-      <td>ALR-0033</td>
-      <td>attaque (type c2_beacon, confiance 1.00)</td>
-      <td>4</td>
-      <td>c2_beacon</td>
-      <td>2026-12-19T12:37:16+00:00</td>
-    </tr>
-    <tr>
-      <td>ALR-0034</td>
-      <td>attaque (type slow_exfil, confiance 1.00)</td>
-      <td>4</td>
-      <td>defaut</td>
-      <td>2026-12-19T12:37:16+00:00</td>
-    </tr>
-    <tr>
-      <td>ALR-0035</td>
-      <td>attaque (type slow_exfil, confiance 1.00)</td>
-      <td>4</td>
-      <td>defaut</td>
-      <td>2026-12-19T12:37:16+00:00</td>
-    </tr>
-    <tr>
-      <td>ALR-0036</td>
-      <td>attaque (type slow_exfil, confiance 0.99)</td>
-      <td>4</td>
-      <td>defaut</td>
-      <td>2026-12-19T12:37:16+00:00</td>
+      <td>blocage_signature</td>
+      <td>2026-12-24T17:17:53+00:00</td>
     </tr>
   </tbody>
 </table>
 <h2>3. SOAR et audit</h2>
-<p>Exemple : <b>attaque (type c2_beacon, confiance 1.00)</b>, priorite <b>4/4</b>, playbook <code>c2_beacon</code>.</p>
+<p>Exemple : <b>attaque (Generic)</b>, priorite <b>4/4</b>, playbook <code>blocage_signature</code>.</p>
 <table class="dataframe t">
   <thead>
     <tr style="text-align: right;">
       <th>action</th>
-      <th>details</th>
-      <th>simule</th>
+      <th>detail</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>enrich_destination</td>
-      <td>Recherche de contexte sur la destination (port 80, service http) : reputation, premiere apparition. [SIMULE]</td>
-      <td>True</td>
-    </tr>
-    <tr>
       <td>open_ticket</td>
-      <td>Ticket ALR-0001 ouvert : regularite du trafic = moderee (iat_cv=0.76), 42 connexions. [SIMULE]</td>
-      <td>True</td>
+      <td>Ticket ALR-0001 ouvert : attaque Generic detectee (confiance 1.00). [SIMULE]</td>
     </tr>
     <tr>
-      <td>propose_block</td>
-      <td>Blocage FICTIF de la destination (port 80) propose. Non applique : attend la validation d'un analyste. [SIMULE]</td>
-      <td>True</td>
+      <td>blocage_signature</td>
+      <td>Blocage FICTIF par signature propose. Non applique : attend validation analyste. [SIMULE]</td>
     </tr>
     <tr>
       <td>escalate</td>
       <td>Escalade a un analyste niveau 2 pour decision. [SIMULE]</td>
-      <td>True</td>
     </tr>
   </tbody>
 </table>
-<p>Agent de triage : recompense 4.023 contre 3.536 pour 'toujours escalader'.</p>
-<h2>4. Avant / apres defense</h2>
+<p>Agent de triage (RL) : recompense 4.023 contre 3.536 pour 'toujours escalader' (bat la reference sur 10/10).</p>
+<h2>4. Avant / apres defense (MLP, UNSW-NB15)</h2>
 <table class="dataframe t">
   <thead>
     <tr style="text-align: right;">
@@ -420,29 +330,30 @@
   </thead>
   <tbody>
     <tr>
-      <td>Base, donnees propres</td>
-      <td>0.9913</td>
-      <td>0.0087</td>
-      <td>0.9935</td>
-    </tr>
-    <tr>
-      <td>Base, apres attaque</td>
-      <td>0.8615</td>
-      <td>0.1385</td>
-      <td>0.9234</td>
-    </tr>
-    <tr>
-      <td>Modele DURCI, apres attaque</td>
-      <td>0.9957</td>
-      <td>0.0043</td>
-      <td>0.9946</td>
-    </tr>
-    <tr>
-      <td>Modele durci, donnees propres</td>
+      <td>Base, trafic propre</td>
+      <td>1.00</td>
+      <td>0.00</td>
       <td>1.0000</td>
-      <td>0.0000</td>
-      <td>0.9968</td>
+    </tr>
+    <tr>
+      <td>Base, sous attaque</td>
+      <td>0.96</td>
+      <td>0.04</td>
+      <td>0.9796</td>
+    </tr>
+    <tr>
+      <td>Modele DURCI, sous attaque</td>
+      <td>0.98</td>
+      <td>0.02</td>
+      <td>0.9899</td>
+    </tr>
+    <tr>
+      <td>Modele durci, trafic propre</td>
+      <td>0.99</td>
+      <td>0.01</td>
+      <td>0.9950</td>
     </tr>
   </tbody>
 </table>
-<div class='g'><div class='r'><span class='l'>Base, donnees propres</span><span class='b' style='width:99%'></span><span class='v'>0.9913</span></div><div class='r'><span class='l'>Base, apres attaque</span><span class='b' style='width:86%'></span><span class='v'>0.8615</span></div><div class='r'><span class='l'>Modele DURCI, apres attaque</span><span class='b' style='width:100%'></span><span class='v'>0.9957</span></div><div class='r'><span class='l'>Modele durci, donnees propres</span><span class='b' style='width:100%'></span><span class='v'>1.0</span></div></div></body></html>
+<div class='g'><div class='r'><span class='l'>Base, trafic propre</span><span class='b' style='width:100%'></span><span class='v'>1.0</span></div><div class='r'><span class='l'>Base, sous attaque</span><span class='b' style='width:96%'></span><span class='v'>0.96</span></div><div class='r'><span class='l'>Modele DURCI, sous attaque</span><span class='b' style='width:98%'></span><span class='v'>0.98</span></div><div class='r'><span class='l'>Modele durci, trafic propre</span><span class='b' style='width:99%'></span><span class='v'>0.99</span></div></div>
+<p class='c'>Evasion : 3.6% contre le MLP de base → 3.1% apres durcissement (boucle R3).</p></body></html>
